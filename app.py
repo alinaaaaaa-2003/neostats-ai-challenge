@@ -6,17 +6,17 @@ from utils.rag_logic import process_medical_pdf, get_healthcare_context
 from utils.search_logic import get_web_search_tool, perform_medical_search
 
 def main():
-    # Set page configuration as per modular design principles
+    
     st.set_page_config(page_title=Config.APP_NAME, page_icon="⚕️", layout="wide")
     
-    # Validate API keys on startup [cite: 53]
+    
     validate_config()
 
-    # --- Sidebar: Task 3 - Response Modes & Task 1 - RAG Setup ---
+    
     with st.sidebar:
         st.title("Settings & Tools")
         
-        # UI for Task 3: Response Modes [cite: 24, 25]
+        
         response_mode = st.radio(
             "Select Response Mode:",
             ["Concise", "Detailed"],
@@ -25,7 +25,7 @@ def main():
         
         st.divider()
         
-        # UI for Task 1: RAG Integration (Local Documents) [cite: 16, 17]
+        
         st.subheader("📁 Medical Documents")
         uploaded_file = st.file_uploader("Upload Healthcare PDF", type="pdf")
         
@@ -36,7 +36,7 @@ def main():
     st.title(f"⚕️ {Config.APP_NAME}")
     st.markdown("*Intelligent, contextual healthcare analysis powered by RAG and Live Search.*")
 
-    # Initialize Session States
+    
     if "messages" not in st.session_state:
         st.session_state.messages = []
     if "retriever" not in st.session_state:
